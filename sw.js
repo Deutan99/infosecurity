@@ -1,4 +1,4 @@
-const CACHE = 'isec-v3';
+const CACHE = 'isec-v6';
 const ASSETS = [
   './',
   './index.html',

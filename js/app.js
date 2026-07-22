@@ -3,7 +3,7 @@ function load(){try{return JSON.parse(localStorage.getItem('isec')||'{}')}catch(
 function save(o){localStorage.setItem('isec',JSON.stringify(o))}
 let ST=load();
 
-/* ===== 홈: 응원 메시지 (날짜별 로테이션) ===== */
+/* ===== 홈: 응원 메시지 (새로고침·초기화마다 랜덤) ===== */
 const HERO_MSGS=[
  '화이팅! 오늘도 한 걸음 🔥',
  '빈출 TOP 10부터 잡으면 60점이 보인다',
@@ -12,7 +12,13 @@ const HERO_MSGS=[
  '어제의 나보다 카드 한 장만 더',
  '합격선은 60점, 완벽보다 꾸준함',
 ];
-document.getElementById('heroMsg').textContent=HERO_MSGS[new Date().getDate()%HERO_MSGS.length];
+function setHero(){
+  const el=document.getElementById('heroMsg'),cur=el.textContent;
+  let msg;
+  do{msg=HERO_MSGS[Math.floor(Math.random()*HERO_MSGS.length)];}while(msg===cur&&HERO_MSGS.length>1);
+  el.textContent=msg;
+}
+setHero();
 
 /* ===== 홈: 빈출 랭킹 ===== */
 document.getElementById('rankList').innerHTML=RANK.map(r=>{
@@ -62,7 +68,7 @@ function renderEssay(){
         <span class="num">${d.n}</span><span class="ctitle">${d.t}</span>
         <span class="badge ${d.b}">${d.bt}</span>
         <span class="arrow">▶</span></div>
-      <div class="q">Q. ${d.q}</div><div class="hint">👆 클릭해 확인</div>
+      <div class="q">Q. ${d.q}</div>
       <div class="cbody">${d.s.map(secH).join('')}</div></div>`).join('');
 }
 renderEssay();
@@ -125,7 +131,7 @@ function goEssay(n){
     renderEssay();
     c=document.querySelector(`[data-id="e${n}"]`);
   }
-  if(c){c.classList.add(document.body.classList.contains('test')?'reveal':'open');
+  if(c){c.classList.add('open');
     c.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function goFlash(i){
@@ -147,25 +153,29 @@ function goTab(name){
   const el=document.querySelector(`.tab[data-page="${name}"]`);
   if(el)go(name,el);
 }
+function goReview(){ // 홈 '복습 대기' → 단답암기 ⭐복습 필터
+  goTab('flash');
+  const el=[...document.querySelectorAll('#catPick .cattag')].find(t=>t.textContent==='⭐복습');
+  if(el)pickCat('⭐복습',el);
+}
+function resetProgress(){
+  if(!confirm('학습 기록(단답 학습·복습 대기·서술형 확인)을 모두 초기화할까요?'))return;
+  delete ST.fcSeen;delete ST.fcUnknown;delete ST.essaySeen;
+  save(ST);updateHome();setHero();
+  if(curCat==='⭐복습')fcList=[];
+  fcIdx=0;showFc();
+}
 
 /* ===== 서술형 조작 ===== */
 function essClk(el){
-  const c=el.parentElement,test=document.body.classList.contains('test');
-  const cls=test?'reveal':'open';
-  c.classList.toggle(cls);
-  if(c.classList.contains(cls)){
+  const c=el.parentElement;
+  c.classList.toggle('open');
+  if(c.classList.contains('open')){
     ST.essaySeen=ST.essaySeen||{};
     if(!ST.essaySeen[c.dataset.id]){ST.essaySeen[c.dataset.id]=true;save(ST);updateHome();}
   }
 }
 function essayAll(o){document.querySelectorAll('#essayList .card').forEach(c=>c.classList.toggle('open',o))}
-let essTest=false;
-function essayTest(){
-  essTest=!essTest;document.body.classList.toggle('test',essTest);
-  const b=document.getElementById('essTest');
-  b.classList.toggle('on',essTest);b.textContent=essTest?'📖 답 보기':'🎯 시험 모드';
-  document.querySelectorAll('#essayList .card').forEach(c=>{c.classList.remove('open');c.classList.remove('reveal')});
-}
 
 /* ===== 플래시카드 ===== */
 let fcIdx=0,fcList=FLASH,curCat='전체';
@@ -248,7 +258,7 @@ function markKnow(known){
 document.addEventListener('keydown',e=>{
   if(e.target.matches('input,textarea,button'))return;
   // div로 만든 버튼류에 Enter/Space 지원
-  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tab,.chead,.cattag,.fc,.srow')){
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches('.tab,.chead,.cattag,.fc,.srow,.stat')){
     e.preventDefault();e.target.click();return;
   }
   // 단답암기 페이지 단축키

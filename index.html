@@ -22,9 +22,12 @@
       <p>합격선 60점 · 서술형·실무형에서 승부 · 자필 연습이 핵심</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="stFc">0</b><span>단답 학습</span></div>
-      <div class="stat"><b id="stUnk" style="color:var(--red)">0</b><span>복습 대기</span></div>
-      <div class="stat"><b id="stEssay">0</b><span>서술형 확인</span></div>
+      <div class="stat" role="button" tabindex="0" onclick="goTab('flash')"><b id="stFc">0</b><span>단답 학습</span></div>
+      <div class="stat" role="button" tabindex="0" onclick="goReview()"><b id="stUnk" style="color:var(--red)">0</b><span>복습 대기</span></div>
+      <div class="stat" role="button" tabindex="0" onclick="goTab('essay')"><b id="stEssay">0</b><span>서술형 확인</span></div>
+    </div>
+    <div style="text-align:right;margin:-6px 0 12px">
+      <button class="sbtn" onclick="resetProgress()">🗑 학습 기록 초기화</button>
     </div>
     <div class="prog"><h3>🏆 18회차 빈출 TOP 10</h3><div id="rankList"></div></div>
     <div class="prog"><h3>🆕 최근 기출 핵심 개념 (28·29·30회)</h3><div id="recentList"></div></div>
@@ -42,7 +45,6 @@
     <div class="ctrl">
       <button class="sbtn" onclick="essayAll(true)">전체 펼치기</button>
       <button class="sbtn" onclick="essayAll(false)">전체 접기</button>
-      <button class="sbtn" id="essTest" onclick="essayTest()">🎯 시험 모드</button>
     </div>
     <div id="essayList"></div>
   </div>
