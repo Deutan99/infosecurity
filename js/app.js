@@ -44,14 +44,28 @@ function secH(s){
   let inner=s.tbl?('<table>'+s.tbl.map((r,i)=>'<tr>'+r.map(c=>i===0?`<th>${c}</th>`:`<td>${c}</td>`).join('')+'</tr>').join('')+'</table>'):`<div class="item">${s.v}</div>`;
   return `<div class="sec"><span class="${cls}">${s.h}</span>${inner}</div>`;
 }
-document.getElementById('essayList').innerHTML=ESSAY.map(d=>
-  `<div class="card" data-id="e${d.n}">
-    <div class="chead" role="button" tabindex="0" onclick="essClk(this)">
-      <span class="num">${d.n}</span><span class="ctitle">${d.t}</span>
-      <span class="badge ${d.b}">${d.bt}</span>
-      <span class="arrow">▶</span></div>
-    <div class="q">Q. ${d.q}</div><div class="hint">👆 클릭해 확인</div>
-    <div class="cbody">${d.s.map(secH).join('')}</div></div>`).join('');
+let essCat='전체';
+const ECATS=['전체','시스템','네트워크','애플','일반','관리'];
+document.getElementById('essCatPick').innerHTML=ECATS.map(c=>
+  `<span class="cattag${c==='전체'?' on':''}" role="button" tabindex="0" onclick="pickEssCat('${c}',this)">${c}</span>`).join('');
+function pickEssCat(c,el){
+  essCat=c;
+  document.querySelectorAll('#essCatPick .cattag').forEach(t=>t.classList.remove('on'));
+  el.classList.add('on');
+  renderEssay();
+}
+function renderEssay(){
+  const list=essCat==='전체'?ESSAY:ESSAY.filter(d=>d.u===essCat);
+  document.getElementById('essayList').innerHTML=list.map(d=>
+    `<div class="card" data-id="e${d.n}">
+      <div class="chead" role="button" tabindex="0" onclick="essClk(this)">
+        <span class="num">${d.n}</span><span class="ctitle">${d.t}</span>
+        <span class="badge ${d.b}">${d.bt}</span>
+        <span class="arrow">▶</span></div>
+      <div class="q">Q. ${d.q}</div><div class="hint">👆 클릭해 확인</div>
+      <div class="cbody">${d.s.map(secH).join('')}</div></div>`).join('');
+}
+renderEssay();
 
 /* ===== 핵심개념 렌더링 ===== */
 const FLD={개념:'fl-c',특징:'fl-f',장점:'fl-p',단점:'fl-m',구분:'fl-x',예시:'fl-x',대응:'fl-x'};
@@ -104,15 +118,21 @@ function doSearch(q){
 }
 function goEssay(n){
   goTab('essay');
-  const c=document.querySelector(`[data-id="e${n}"]`);
+  let c=document.querySelector(`[data-id="e${n}"]`);
+  if(!c){ // 단원 필터에 걸러져 있으면 전체로 전환
+    essCat='전체';
+    document.querySelectorAll('#essCatPick .cattag').forEach(t=>t.classList.toggle('on',t.textContent==='전체'));
+    renderEssay();
+    c=document.querySelector(`[data-id="e${n}"]`);
+  }
   if(c){c.classList.add(document.body.classList.contains('test')?'reveal':'open');
     c.scrollIntoView({behavior:'smooth',block:'start'});}
 }
 function goFlash(i){
   goTab('flash');
   curCat='전체';fcList=FLASH;fcIdx=i;
-  document.querySelectorAll('.cattag').forEach(t=>t.classList.remove('on'));
-  const first=document.querySelector('.cattag');if(first)first.classList.add('on');
+  document.querySelectorAll('#catPick .cattag').forEach(t=>t.classList.remove('on'));
+  const first=document.querySelector('#catPick .cattag');if(first)first.classList.add('on');
   showFc();
 }
 
@@ -154,7 +174,7 @@ document.getElementById('catPick').innerHTML=CATS.map(c=>
   `<span class="cattag${c==='전체'?' on':''}" role="button" tabindex="0" onclick="pickCat('${c}',this)">${c}</span>`).join('');
 function pickCat(c,el){
   curCat=c;fcIdx=0;
-  document.querySelectorAll('.cattag').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('#catPick .cattag').forEach(t=>t.classList.remove('on'));
   el.classList.add('on');
   fcList=c==='전체'?FLASH
     :c==='⭐복습'?FLASH.filter(f=>(ST.fcUnknown||[]).includes(f[1]))
