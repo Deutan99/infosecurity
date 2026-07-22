@@ -1,0 +1,14 @@
+{
+  "name": "정보보안기사 실기 스터디",
+  "short_name": "보안기사",
+  "description": "정보보안기사 실기 대비 — 핵심개념·서술형·단답 암기장",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1420",
+  "theme_color": "#0d1420",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

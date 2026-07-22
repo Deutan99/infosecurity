@@ -1,0 +1,132 @@
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+/* 야간(기본) */
+:root{--bg:#0d1420;--card:#151f2e;--card2:#1b2838;--line:#26313f;
+  --txt:#e6edf3;--dim:#8b98a5;--blue:#3b82f6;--green:#4ade80;
+  --amber:#fbbf24;--red:#f87171;--th:#1e3a5f;--thtx:#fff;
+  --tab:#111a26;--heroA:#1e3a5f;--heroB:#0f2f5c;--herotx:#bcd4f0;}
+/* 주간 */
+body.light{--bg:#f1f5f9;--card:#ffffff;--card2:#eef2f7;--line:#d7dfea;
+  --txt:#1a2230;--dim:#64748b;--blue:#2563eb;--green:#16a34a;
+  --amber:#d97706;--red:#dc2626;--th:#2563eb;--thtx:#fff;
+  --tab:#ffffff;--heroA:#2563eb;--heroB:#1e40af;--herotx:#dbeafe;}
+body{font-family:'Malgun Gothic','Apple SD Gothic Neo',sans-serif;
+  background:var(--bg);color:var(--txt);line-height:1.65;padding-bottom:70px;transition:.25s;}
+.wrap{max-width:840px;margin:0 auto;padding:16px;}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+h1{font-size:19px;color:var(--txt);}
+.themebtn{background:var(--card2);border:1px solid var(--line);color:var(--txt);
+  width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:19px;}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:var(--tab);
+  border-top:1px solid var(--line);display:flex;z-index:100;}
+.tab{flex:1;padding:10px 2px 8px;text-align:center;cursor:pointer;
+  color:var(--dim);font-size:11px;font-weight:600;border-top:2px solid transparent;}
+.tab.on{color:var(--blue);border-top-color:var(--blue);}
+.tab .ic{font-size:19px;display:block;margin-bottom:1px;}
+.page{display:none;} .page.on{display:block;}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;
+  margin-bottom:12px;overflow:hidden;}
+.chead{padding:14px 16px;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none;}
+.chead:hover{background:var(--card2);}
+.num{background:var(--blue);color:#fff;width:26px;height:26px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.num.g{background:#166534;} .num.o{background:#92400e;}
+.ctitle{font-size:15px;font-weight:700;color:var(--txt);flex:1;}
+.badge{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:700;flex-shrink:0;}
+.b3{background:#7f1d1d;color:#fecaca;} .b2{background:#78350f;color:#fde68a;}
+body.light .b3{background:#fee2e2;color:#b91c1c;} body.light .b2{background:#fef3c7;color:#b45309;}
+.arrow{color:var(--dim);font-size:11px;transition:.2s;flex-shrink:0;}
+.card.open .arrow{transform:rotate(90deg);}
+.cbody{display:none;padding:12px 16px 16px;border-top:1px solid var(--line);}
+.card.open .cbody{display:block;}
+.q{padding:0 16px 12px;color:var(--blue);font-size:13.5px;}
+.sec{margin-bottom:12px;} .sec:last-child{margin-bottom:0;}
+.st{font-weight:700;font-size:12px;margin-bottom:4px;display:inline-block;
+  padding:2px 8px;border-radius:6px;color:var(--green);background:rgba(74,222,128,.12);}
+.st.def{color:var(--blue);background:rgba(59,130,246,.12);}
+.st.resp{color:var(--amber);background:rgba(251,191,36,.14);}
+.item{font-size:13.5px;margin:4px 0 4px 2px;}
+.k{color:var(--txt);font-weight:700;}
+/* 핵심개념 항목 */
+.kitem{background:var(--card2);border-radius:10px;padding:12px 14px;margin-bottom:9px;
+  border-left:3px solid var(--blue);}
+.kitem:last-child{margin-bottom:0;}
+.kt{font-size:14.5px;font-weight:800;color:var(--txt);margin-bottom:7px;
+  display:flex;align-items:center;gap:6px;}
+.kt::before{content:"▪";color:var(--blue);font-size:15px;}
+.kv{font-size:13px;color:var(--dim);line-height:1.72;}
+.kv .k{color:var(--txt);font-weight:700;}
+.frow{display:flex;gap:7px;margin:3px 0;font-size:13px;line-height:1.6;}
+.flabel{flex-shrink:0;width:42px;font-weight:700;font-size:11.5px;
+  padding:1px 0;text-align:center;border-radius:5px;height:fit-content;margin-top:1px;}
+.fl-c{color:#fff;background:var(--blue);}
+.fl-f{color:var(--amber);background:rgba(251,191,36,.16);}
+.fl-p{color:var(--green);background:rgba(74,222,128,.16);}
+.fl-m{color:var(--red);background:rgba(248,113,113,.16);}
+.fl-x{color:var(--dim);background:var(--card);}
+.ftext{color:var(--dim);}
+.ftext .k{color:var(--txt);font-weight:700;}
+table{border-collapse:collapse;width:100%;margin:6px 0;font-size:12.5px;}
+th{background:var(--th);color:var(--thtx);padding:5px 8px;text-align:left;}
+td{border:1px solid var(--line);padding:5px 8px;vertical-align:top;}
+tr:nth-child(even) td{background:var(--card2);}
+.hero{background:linear-gradient(135deg,var(--heroA),var(--heroB));border-radius:14px;padding:18px;margin-bottom:14px;}
+.hero h2{font-size:16px;color:#fff;margin-bottom:4px;}
+.hero p{font-size:13px;color:var(--herotx);}
+.prog{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px;}
+.prog h3{font-size:14px;margin-bottom:8px;color:var(--txt);}
+.stats{display:flex;gap:8px;margin-bottom:14px;}
+.stat{flex:1;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center;}
+.stat b{display:block;font-size:22px;color:var(--blue);}
+.stat span{font-size:11px;color:var(--dim);}
+.rank{display:flex;align-items:center;gap:8px;padding:6px 0;font-size:13px;}
+.rbar{height:14px;background:var(--blue);border-radius:3px;min-width:2px;}
+.fc{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:22px 18px;min-height:230px;display:flex;flex-direction:column;
+  justify-content:center;text-align:center;margin-bottom:14px;cursor:pointer;}
+.fc .cat{font-size:11px;color:var(--amber);font-weight:700;margin-bottom:10px;}
+.fc .fq{font-size:16px;color:var(--txt);font-weight:600;}
+.fc .fa{font-size:18px;color:var(--green);font-weight:800;margin-top:14px;
+  padding-top:14px;border-top:1px dashed var(--line);display:none;}
+.fc .fd{font-size:13px;color:var(--dim);font-weight:400;line-height:1.6;
+  margin-top:10px;text-align:left;display:none;}
+.fc.show .fa,.fc.show .fd{display:block;}
+.fc .tap{font-size:11px;color:var(--dim);margin-top:14px;}
+.fc.show .tap{display:none;}
+.fcbtns{display:flex;gap:8px;}
+.btn{flex:1;padding:12px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card2);color:var(--txt);font-size:14px;font-weight:700;cursor:pointer;}
+.btn.blue{background:var(--blue);color:#fff;border-color:var(--blue);}
+.fcinfo{text-align:center;color:var(--dim);font-size:12px;margin-bottom:10px;}
+.ctrl{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.sbtn{background:var(--card2);color:var(--blue);border:1px solid var(--line);
+  padding:8px 13px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:600;}
+.sbtn.on{background:var(--blue);color:#fff;}
+.catpick{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+.cattag{padding:9px 14px;border-radius:18px;font-size:12px;cursor:pointer;
+  background:var(--card);border:1px solid var(--line);color:var(--dim);}
+.cattag.on{background:rgba(59,130,246,.14);color:var(--blue);border-color:var(--blue);}
+.chk{width:20px;height:20px;flex-shrink:0;border:2px solid var(--dim);border-radius:5px;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;color:transparent;}
+.chk.done{background:var(--green);border-color:var(--green);color:#fff;}
+body.test .cbody{display:none!important;}
+body.test .card.reveal .cbody{display:block!important;}
+.hint{display:none;font-size:11px;color:var(--dim);padding:0 16px 12px;}
+body.test .hint{display:block;}
+/* 진행률 */
+/* 알아요/몰라요 */
+.btn.ok{background:#16a34a;color:#fff;border-color:#16a34a;}
+.btn.no{background:#dc2626;color:#fff;border-color:#dc2626;}
+.knowrow{margin-top:8px;}
+/* 검색 */
+.search{width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--line);
+  background:var(--card);color:var(--txt);font-size:14px;margin-bottom:12px;outline:none;}
+.search:focus{border-color:var(--blue);}
+.search::placeholder{color:var(--dim);}
+.srow{padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:13px;}
+.srow:last-child{border-bottom:none;}
+.srow:hover{background:var(--card2);}
+.srow b{display:block;color:var(--txt);}
+.srow span{color:var(--dim);font-size:12px;}
+/* 키보드 포커스 */
+.tab:focus-visible,.chead:focus-visible,.cattag:focus-visible,.fc:focus-visible,.srow:focus-visible{
+  outline:2px solid var(--blue);outline-offset:-2px;}
